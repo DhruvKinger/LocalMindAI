@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>LocalMind AI · The Dhruv Stack</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+<div class="shell">
+  <aside id="sidebar" class="sidebar" aria-label="Workspace">
+    <a class="brand" href="/" aria-label="LocalMind AI home"><span class="sigil" aria-hidden="true">✦</span><span>LocalMind AI<small>THE DHRUV STACK</small></span></a>
+    <button id="new-chat" class="primary full"><span aria-hidden="true">＋</span> New chat</button>
+    <button id="compare-nav" class="nav"><span aria-hidden="true">⇄</span> Compare models</button>
+    <div class="history-head">Conversations</div>
+    <div id="history" class="history"></div>
+    <div class="sidebar-bottom">
+      <label for="chat-model" class="caption">Chat model</label>
+      <select id="chat-model" aria-describedby="model-meta"></select>
+      <p id="model-meta" class="muted model-meta"></p>
+      <button id="settings-open" class="nav"><span aria-hidden="true">⚙</span> Settings</button>
+      <p class="local-note"><span aria-hidden="true">◇</span> History stays in this browser</p>
+    </div>
+  </aside>
+  <main class="workspace">
+    <header class="topbar">
+      <div class="top-title"><button id="sidebar-toggle" class="icon mobile" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar">☰</button><div><strong id="view-title">Chat</strong><small id="active-model">Discovering models…</small><small id="model-status" role="status"></small></div></div>
+      <div class="status-group"><span id="status" class="status" role="status"><i></i><span>Checking Ollama</span></span><button id="refresh" class="icon" aria-label="Refresh Ollama status" title="Refresh Ollama status">↻</button></div>
+    </header>
+    <section id="chat-view" class="chat-view" aria-label="Chat">
+      <div id="chat-scroll" class="chat-scroll" tabindex="0" aria-label="Conversation">
+        <section id="welcome" class="welcome">
+          <div class="hero-mark" aria-hidden="true">✦</div>
+          <h1>LocalMind <span>AI</span></h1>
+          <p class="tagline">Your AI. Your Device. Your Data.</p>
+          <div class="suggestions" aria-label="Suggested prompts">
+            <button data-prompt="Explain how large language models work in plain English, using a simple example."><span aria-hidden="true">◎</span><strong>Learn something</strong><small>How do language models work?</small></button>
+            <button data-prompt="Write a Python function that groups a list of words by their first letter. Include an example."><span aria-hidden="true">⌘</span><strong>Write some code</strong><small>Group words with Python</small></button>
+            <button data-prompt="Help me plan a focused 30-minute study session with a short review at the end."><span aria-hidden="true">◷</span><strong>Make a plan</strong><small>Build a 30-minute study session</small></button>
+          </div>
+        </section>
+        <div id="messages" class="messages" aria-label="Messages"></div>
+      </div>
+      <div class="composer-wrap">
+        <form id="chat-form" class="composer">
+          <textarea id="prompt" rows="2" maxlength="24000" placeholder="Message LocalMind AI…" aria-label="Message"></textarea>
+          <div class="composer-actions"><small>Enter to send · Shift+Enter for a new line</small><button id="chat-stop" class="secondary" type="button" hidden>■ Stop</button><button id="send" class="primary" type="submit">Send <span aria-hidden="true">↑</span></button></div>
+        </form>
+        <p id="chat-status" class="feedback" role="status"></p>
+      </div>
+    </section>
+    <section id="compare-view" class="compare-view" aria-label="Model comparison" hidden>
+      <div class="compare-inner">
+        <h1>Compare models</h1>
+        <p class="muted">Run one prompt on two local models in sequence. A single comparison is not a comprehensive benchmark. Generation speed measures throughput.</p>
+        <form id="compare-form" class="compare-form">
+          <div class="columns"><label>First model<select id="model-a" required></select></label><label>Second model<select id="model-b" required></select></label></div>
+          <label for="compare-prompt">Shared prompt</label>
+          <textarea id="compare-prompt" rows="4" required maxlength="24000" placeholder="Enter a prompt to send to both models…"></textarea>
+          <div class="run-actions"><label class="check"><input id="cold" type="checkbox"> Force cold starts</label><button id="compare-stop" class="secondary" type="button" hidden>■ Stop</button><button id="compare-run" class="primary">Run comparison</button></div>
+        </form>
+        <p id="compare-status" class="feedback" role="status"></p>
+        <div class="columns results" id="comparison-results" hidden>
+          <article id="result-a" class="result"></article><article id="result-b" class="result"></article>
+        </div>
+      </div>
+    </section>
+    <footer>Powered by local AI models. No cloud AI API required. <span>AI-generated responses can contain inaccuracies.</span></footer>
+  </main>
+</div>
+<dialog id="settings">
+  <div class="dialog-head"><h2>Settings</h2><button id="settings-close" class="icon" aria-label="Close settings">×</button></div>
+  <label for="theme">Appearance</label><select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select>
+  <label for="preset">Instruction preset</label><select id="preset"><option value="">Custom</option><option value="general">General Assistant</option><option value="coding">Coding Assistant</option><option value="tutor">Personal Tutor</option><option value="writer">Professional Writer</option></select>
+  <label for="system">System instructions for this chat</label><textarea id="system" rows="5" maxlength="4000" placeholder="Describe how the assistant should respond…"></textarea>
+  <p class="muted">Conversations and preferences are stored in this browser. Each request includes recent conversation turns. LocalMind AI has no separate long-term memory.</p>
+  <div class="dialog-actions"><button id="clear-history" class="danger">Clear history</button><button id="settings-save" class="primary">Save instructions</button></div>
+</dialog>
+</body>
+</html>
